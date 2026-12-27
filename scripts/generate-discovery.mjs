@@ -1,7 +1,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 
 // Only regenerate marked HTML links. Sitemap is the canonical URL source.
-const SITE = 'https://newworldcomicraw.github.io';
+const SITE = 'https://worldcomicraw.github.io';
 const manual = JSON.parse(await readFile('data/manual-chapters.json', 'utf8'));
 const content = JSON.parse(await readFile('data/content.json', 'utf8'));
 const sitemap = await readFile('sitemap.xml', 'utf8');
