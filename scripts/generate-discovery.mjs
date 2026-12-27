@@ -42,7 +42,7 @@ for (const entry of sitemap.matchAll(/<url>\s*<loc>([^<]+)<\/loc>([\s\S]*?)<\/ur
   if (!loc.startsWith(SITE+'/')) throw new Error('Unexpected sitemap URL: '+loc);
   const href = loc.slice(SITE.length);
   const dynamic = href.match(/^\/chapter\.html\?slug=([^&#]+)$/);
-  const staticPath = href.match(/^\/chapters?\/([^/]+)\/$/);
+  const staticPath = href.match(/^\/chapter\/([^/]+)\/$/);
   if (!dynamic && !staticPath) continue;
   if (seen.has(href)) continue;
   const slug = decodeURIComponent((dynamic || staticPath)[1]);
