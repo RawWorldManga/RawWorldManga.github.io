@@ -6,7 +6,9 @@ const ALIASES = {
   "one-piece-raw-jap-1196": "one-piece-jap-raw-1196",
   "one-piece-raw-eng-1196": "one-piece-eng-raw-1196",
   "one-piece-raw-jap-1197": "one-piece-jap-raw-1197",
-  "kingdo-raw-raw-899": "kingdom-raw-899"
+  "kingdo-raw-raw-899": "kingdom-raw-899",
+  "Kagurabachi-jp-raw-144": "Kagurabacjp-raw-144",
+  "mokushiroku-no-yonkishi-raw-266": "four-knights-of-the-apocalypse-raw-266"
 };
 const safeSlug = s => typeof s === 'string' && /^[a-z0-9._-]+$/i.test(s) && s !== '.' && s !== '..';
 const pretty = s => '/chapters/' + encodeURIComponent(s) + '/';
