@@ -103,8 +103,8 @@
     {
       "id": "social-12",
       "name": "Social Bar Section 12",
-      "enabled": false,
-      "code": "",
+      "enabled": true,
+      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/2b443e7a79ecae7c35401c31e7c77e33\"></script>",
       "placement": "between",
       "between": "12",
       "afterImage": "12"
