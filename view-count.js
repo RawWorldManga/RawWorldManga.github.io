@@ -3,7 +3,7 @@
   'use strict';
   function run(){
     var slug='';
-    try { slug=decodeURIComponent(new URLSearchParams(location.search).get('slug')||''); } catch(e) {}
+    try { slug=decodeURIComponent((new URLSearchParams(location.search).get('slug')||(/^\/chapters\/one-piece-raw-1203(?:\/index\.html)?\/?$/i.test(location.pathname)?'one-piece-raw-1203':''))||''); } catch(e) {}
     var host=document.getElementById('manga-atlas-view-count');
     if(!slug || !host || host.dataset.countStarted) return;
     host.dataset.countStarted='1';

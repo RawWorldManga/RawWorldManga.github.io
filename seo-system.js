@@ -30,9 +30,9 @@
   try{
     const path=location.pathname;
     const params=new URLSearchParams(location.search);
-    const slug=params.get('slug');
+    const slug=params.get('slug')||(/^\/chapters\/one-piece-raw-1203(?:\/index\.html)?\/?$/i.test(location.pathname)?'one-piece-raw-1203':'');
 
-    if(path==='/chapter.html'||path==='/chapter'){
+    if(path==='/chapter.html'||path==='/chapter'||(/^\/chapters\/one-piece-raw-1203(?:\/index\.html)?\/?$/i.test(location.pathname)?'one-piece-raw-1203':'')){
       if(!slug) return;
       const [content,manual]=await Promise.all([
         fetch('/data/content.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({})),
@@ -107,7 +107,7 @@
       const aliases={"kingdom-raw-engraw-891":"kingdom-eng-891","one-piece-raw-jap-1196":"one-piece-jap-raw-1196","one-piece-raw-eng-1196":"one-piece-eng-raw-1196","one-piece-raw-jap-1197":"one-piece-jap-raw-1197"};
       const staticSlugs=["kingdom-raw-jap-891","kingdom-eng-891","one-piece-jap-raw-1196","one-piece-eng-raw-1196","days-raw-279-jap","Kagurabacjp-raw-jp-135","Kagurabacjp-raw-eng-135","days-raw-279","days-raw-jap-280","one-piece-jap-raw-1197"];
       const normalized=aliases[slug]||slug;
-      const url=staticSlugs.includes(normalized)?base+'/chapter/'+normalized+'/':base+'/chapter.html?slug='+encodeURIComponent(slug);
+      const url=normalized.toLowerCase()==='one-piece-raw-1203'?base+'/chapters/one-piece-raw-1203/':staticSlugs.includes(normalized)?base+'/chapter/'+normalized+'/':base+'/chapter.html?slug='+encodeURIComponent(slug);
       const pages=Array.isArray(c.pages)?c.pages:[];
       const first=pages[0];
       const image=(typeof first==='string'?first:first?.url||first?.src||first?.path)||special?.image||'';

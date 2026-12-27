@@ -7,7 +7,7 @@
 
   function sendPageView() {
     if (sent || typeof window.gtag !== 'function') return;
-    var isChapter = /\/chapter\.html$/i.test(location.pathname);
+    var isChapter = (/\/chapter\.html$/i.test(location.pathname)||Boolean((/^\/chapters\/one-piece-raw-1203(?:\/index\.html)?\/?$/i.test(location.pathname)?'one-piece-raw-1203':'')));
     var title = String(document.title || '').trim();
 
     if (isChapter && (!title || /^Manga Chapter Raw \| (?:JPMangaatlas|NewWorldComicRaw|WorldComicRaw|RawWorldManga)$/i.test(title) || /^Chapter \| (?:JPMangaatlas|NewWorldComicRaw|WorldComicRaw|RawWorldManga)$/i.test(title))) {
@@ -22,7 +22,7 @@
     if (isChapter) {
       try {
         var chapterTitle = document.getElementById('title')?.textContent?.trim();
-        var slug = new URLSearchParams(location.search).get('slug') || '';
+        var slug = (new URLSearchParams(location.search).get('slug')||(/^\/chapters\/one-piece-raw-1203(?:\/index\.html)?\/?$/i.test(location.pathname)?'one-piece-raw-1203':'')) || '';
         if (chapterTitle) params.chapter_name = chapterTitle;
         if (slug) params.chapter_slug = slug;
       } catch (e) {}
@@ -60,7 +60,7 @@
     window.gtag('js', new Date());
     window.gtag('config', MEASUREMENT_ID, { send_page_view: false });
 
-    if (/\/chapter\.html$/i.test(location.pathname)) {
+    if ((/\/chapter\.html$/i.test(location.pathname)||Boolean((/^\/chapters\/one-piece-raw-1203(?:\/index\.html)?\/?$/i.test(location.pathname)?'one-piece-raw-1203':'')))) {
       var observer = new MutationObserver(function () {
         sendPageView();
         if (sent) observer.disconnect();
