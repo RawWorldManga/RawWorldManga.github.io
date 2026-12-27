@@ -42,7 +42,7 @@ for (const entry of sitemap.matchAll(/<url>\s*<loc>([^<]+)<\/loc>([\s\S]*?)<\/ur
   if (!loc.startsWith(SITE+'/')) throw new Error('Unexpected sitemap URL: '+loc);
   const href = loc.slice(SITE.length);
   const dynamic = href.match(/^\/chapter\.html\?slug=([^&#]+)$/);
-  const staticPath = href.match(/^\/chapter\/([^/]+)\/$/);
+  const staticPath = href.match(/^\/chapters\/([^/]+)\/$/);
   if (!dynamic && !staticPath) continue;
   if (seen.has(href)) continue;
   const slug = decodeURIComponent((dynamic || staticPath)[1]);
@@ -50,7 +50,7 @@ for (const entry of sitemap.matchAll(/<url>\s*<loc>([^<]+)<\/loc>([\s\S]*?)<\/ur
   if (!c && staticPath) {
     // A still-published legacy static page may no longer have a data record.
     if (!/^[a-z0-9._-]+$/i.test(slug) || slug === '.' || slug === '..') throw Error('Unsafe static slug');
-    const page = await readFile('chapter/'+slug+'/index.html','utf8');
+    const page = await readFile('chapters/'+slug+'/index.html','utf8');
     const title = page.match(/<h1\b[^>]*>([^<]+)<\/h1>/i)?.[1] || page.match(/<title>([^<]+)<\/title>/i)?.[1];
     if (!title) throw Error('Missing title for '+slug);
     c = {slug,title:unxml(title),number:''};
