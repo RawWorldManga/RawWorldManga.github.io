@@ -1,6 +1,6 @@
 import { readFile, writeFile } from 'node:fs/promises';
 
-const SITE = 'https://worldcomicraw.github.io';
+const SITE = 'https://rawworldmanga.github.io';
 const ALIASES = {
   "kingdom-raw-engraw-891": "kingdom-eng-891",
   "one-piece-raw-jap-1196": "one-piece-jap-raw-1196",
