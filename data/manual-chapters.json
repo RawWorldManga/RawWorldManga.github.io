@@ -1612,6 +1612,17 @@
       ],
       "createdAt": "2026-12-26T05:30:29.281Z",
       "updatedAt": "2026-12-26T05:40:22.601Z"
+    },
+    {
+      "id": "manual-1798465260751",
+      "mangaId": "one-piece",
+      "number": 1204,
+      "title": "ワンピース raw ( One Piece raw ) 第1204話 | JAP",
+      "slug": "one-piece-raw-1204",
+      "country": "JP",
+      "pages": [],
+      "createdAt": "2026-12-28T13:40:56.947Z",
+      "updatedAt": "2026-12-28T13:40:56.947Z"
     }
   ]
 }
